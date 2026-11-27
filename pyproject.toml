@@ -1,0 +1,15 @@
+[project]
+name = "toronto-bikeshare-pipeline"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+# Explicit rule set so CI does not change when ruff's defaults change.
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I isort, B bugbear, UP pyupgrade.
+# Blind `except Exception` (BLE) is deliberately not selected: the downloader
+# catches broadly on purpose so one failed file does not stop the batch.
+select = ["E", "W", "F", "I", "B", "UP"]

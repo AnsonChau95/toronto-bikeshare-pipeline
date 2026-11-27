@@ -1,0 +1,28 @@
+name: pr
+
+# Week-1 skeleton: lint only. Jobs added later, per docs/PLAN.md CI/CD section:
+#   dbt-static  (dbt deps + dbt parse with a dummy profile) once dbt/ exists
+#   pytest      once extractor/tests/ exists
+#   warehouse   (needs secrets, same-repo PRs only, serialized) once Databricks gates pass
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ruff (pinned)
+        run: pip install ruff==0.17.6
+      - name: Lint
+        run: ruff check .
+      - name: Format check
+        run: ruff format --check .
